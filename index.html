@@ -40,4 +40,13 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script data-cfasync="false" src="https://brijmohan.org/14/3f783d5eb01b55969f6aa2c892d88801"></script>
 <script data-cfasync="false" src="https://ahuramazda.org/1/a825ad095056e686a75f97a0fb7b612d"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function (registration) { console.log('Monetag service worker registered:', registration.scope); })
+      .catch(function (error) { console.error('Service worker registration failed:', error); });
+  });
+}
+</script>
 </body></html>
